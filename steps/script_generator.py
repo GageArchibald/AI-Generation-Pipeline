@@ -2,7 +2,7 @@
 steps/script_generator.py
 Uses Ollama (local, free) to generate viral short-form video scripts.
 Install Ollama: https://ollama.com/download
-Then run: ollama pull llama3.2
+Then run: ollama pull phi3
 """
 
 import json
@@ -49,7 +49,31 @@ class Script:
 class ScriptGenerator:
     def __init__(self, cfg):
         self.cfg = cfg
-        
+        self._verify_ollama()
+
+    def _verify_ollama(self):
+        """Check Ollama is running AND the configured model is available."""
+        # Check server
+        try:
+            r = requests.get("http://localhost:11434/api/tags", timeout=5)
+            r.raise_for_status()
+        except Exception:
+            raise RuntimeError(
+                "\n  Ollama server is not running.\n"
+                "  Fix: open a new terminal and run: ollama serve\n"
+                "  Then try again."
+            )
+
+        # Check model is downloaded
+        models = [m["name"] for m in r.json().get("models", [])]
+        model = self.cfg.ollama_model
+        # Match e.g. "phi3" against "phi3:latest"
+        if not any(m.startswith(model.split(":")[0]) for m in models):
+            raise RuntimeError(
+                f"\n  Model '{model}' is not downloaded.\n"
+                f"  Fix: run: ollama pull {model}\n"
+                f"  Available models: {models if models else 'none'}"
+            )
 
     def _pick_topic(self, topic: str | None) -> str:
         if topic:

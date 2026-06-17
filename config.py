@@ -19,7 +19,7 @@ class Config:
     tiktok_session_id: str = field(default_factory=lambda: os.getenv("TIKTOK_SESSION_ID", ""))  # optional
 
     # ── Script Generation (Ollama — free, runs locally) ───────────────────────
-    ollama_model: str = "phi3"          # llama3.2 | mistral | gemma2 | phi3
+    ollama_model: str = "phi3"             # phi3 | mistral | gemma2 | llama3.2
     video_style: str = "reddit_storytime"   # reddit_storytime | facts | horror | motivation
     video_length_seconds: int = 55          # keep under 60s for Shorts/TikTok/Reels
     topics_file: str = "topics.txt"
