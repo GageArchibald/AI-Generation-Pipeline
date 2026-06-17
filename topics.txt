@@ -1,0 +1,29 @@
+# topics.txt — One topic per line. The pipeline picks one randomly each run.
+# Lines starting with # are ignored.
+
+# Psychology & Human Behavior
+5 dark psychology facts that make people uncomfortable
+The reason you can't trust your own memory
+Why humans are naturally drawn to bad news
+
+# History & Secrets
+3 historical events they don't teach in school
+The real reason Rome fell overnight
+Secrets of ancient civilizations that were buried on purpose
+
+# Science & Nature
+The terrifying truth about what happens when you die
+5 animals that can survive things humans can't
+Why your brain is lying to you right now
+
+# Creepy / Dark Facts
+The horrifying reason you should never ignore sleep paralysis
+Real places on Earth that feel like another dimension
+The disturbing science behind why cults work
+
+# Money & Success
+The counterintuitive wealth habit billionaires share
+Why most people stay broke (it's not what you think)
+The one financial mistake destroying your future
+
+# Add your own below:

@@ -1,0 +1,31 @@
+# Secrets — NEVER commit these
+.env
+client_secrets.json
+youtube_token.pickle
+*.pickle
+
+# Generated output (videos, audio, logs)
+output/
+logs/
+assets/music/*
+!assets/music/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Whisper model cache
+.cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

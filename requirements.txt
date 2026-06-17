@@ -1,0 +1,22 @@
+# Core
+python-dotenv>=1.0.0
+requests>=2.31.0
+schedule>=1.2.0
+# Script generation uses Ollama (free, local) — no API key needed
+# Install Ollama: https://ollama.com/download  then: ollama pull llama3.2
+
+# Voiceover (pick one or more)
+edge-tts>=6.1.12              # Best free option — no API key needed
+# kokoro-onnx>=0.3.0          # Local, high quality — uncomment if using Kokoro
+# gTTS>=2.5.0                 # Simple fallback
+
+# Captions (runs locally)
+openai-whisper>=20231117
+
+# Video (FFmpeg must also be installed on your system)
+# Install FFmpeg: brew install ffmpeg  |  sudo apt install ffmpeg  |  choco install ffmpeg
+
+# YouTube upload
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.1.0
